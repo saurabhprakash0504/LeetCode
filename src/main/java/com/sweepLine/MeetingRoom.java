@@ -43,4 +43,3 @@ class Temp7 {
         e = ee;
     }
 }
-}
