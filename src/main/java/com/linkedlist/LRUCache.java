@@ -7,7 +7,7 @@ public class LRUCache {
     static DoublyLinkedList doublyLinkedList;
     static int sizeRem;
 
-    //TODO:: This code add the new node in front and remove the old node from back.
+    // New nodes are added at the end; the oldest node is kept at the front.
     LRUCache(int cap) {
         sizeRem = cap;
         map = new HashMap<Integer, Node3>();
@@ -19,7 +19,7 @@ public class LRUCache {
             Node3 node = map.get(key);
             int val = node.value;
             doublyLinkedList.deleteNode(node);
-            Node3 temp = doublyLinkedList.addNodeAtStart(key, val);
+            Node3 temp = doublyLinkedList.addNodeAtEnd(key, val);
             map.put(key, temp);
             return val;
         } else {
@@ -34,16 +34,15 @@ public class LRUCache {
             int val = node.value;
             doublyLinkedList.deleteNode(node);
             map.remove(key);
-            Node3 temp = doublyLinkedList.addNodeAtStart(key, value);
+            Node3 temp = doublyLinkedList.addNodeAtEnd(key, value);
             map.put(key, temp);
         } else if (sizeRem == 0) {
-            Node3 last = doublyLinkedList.tail.prev;
-            doublyLinkedList.deleteNode(last);
-            map.remove(last.key);
-            Node3 temp = doublyLinkedList.addNodeAtStart(key, value);
+            Node3 oldest = doublyLinkedList.deleteNodeFromFront();
+            map.remove(oldest.key);
+            Node3 temp = doublyLinkedList.addNodeAtEnd(key, value);
             map.put(key, temp);
         } else if (sizeRem > 0) {
-            Node3 temp = doublyLinkedList.addNodeAtStart(key, value);
+            Node3 temp = doublyLinkedList.addNodeAtEnd(key, value);
             map.put(key, temp);
             sizeRem--;
         }
@@ -64,14 +63,14 @@ class DoublyLinkedList {
         tail.prev = head;
     }
 
-    static Node3 addNodeAtStart(int key, int val) {
+    static Node3 addNodeAtEnd(int key, int val) {
 
         Node3 temp = new Node3(key, val);
-        Node3 nextHeadNode = head.next;
-        temp.prev = head;
-        head.next = temp;
-        temp.next = nextHeadNode;
-        nextHeadNode.prev = temp;
+        Node3 prevTailNode = tail.prev;
+        prevTailNode.next = temp;
+        temp.prev = prevTailNode;
+        temp.next = tail;
+        tail.prev = temp;
         return temp;
     }
 
@@ -81,6 +80,12 @@ class DoublyLinkedList {
         Node3 nextOldNode = node.next;
         prevOldNode.next = nextOldNode;
         nextOldNode.prev = prevOldNode;
+    }
+
+    static Node3 deleteNodeFromFront() {
+        Node3 oldest = head.next;
+        deleteNode(oldest);
+        return oldest;
     }
 
 }
