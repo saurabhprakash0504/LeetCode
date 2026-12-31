@@ -2,27 +2,27 @@ package com.karat;
 
 /**
  * We are building a program to manage a gym's membership. The gym has multiple members, each with a unique ID, name, and membership status. The program allows gym staff to add new members, update members status, and get membership statistics.
-
+ * <p>
  * Definitions:
-
+ * <p>
  * A "member" is an object that represents a gym member. It has properties for the ID, name, and membership status.
-
+ * <p>
  * A "membership" is a class which is used for managing members in the gym.
-
+ * <p>
  * To begin with, we present you with two tasks:
-
+ * <p>
  * 1-1) Read through and understand the code below. Please take as much time as necessary, and feel free to run the code.
-
+ * <p>
  * 1-2) The test for Membership is not passing due to a bug in the code. Make the necessary changes to Membership to fix the bug.
-
+ * <p>
  * We are currently updating our system to include information about workouts for our members. As part of this update, we have introduced the Workout class, which represents a single workout session for a member. Each object of the Workout class has a unique ID, as well as a start time and end time that are represented in the number of minutes spent from the start of the day. You can assume that all the Workouts are from the same day.
-
+ * <p>
  * To implement these changes, we need to add two functions to the Membership class:
-
+ * <p>
  * 2.1) The `addWorkout` function should be used to add a workout session for a member. If the given member does not exist while calling this function, the workout can be ignored.
-
+ * <p>
  * 2.2) The `getAverageWorkoutDurations` function should calculate the average duration of workouts for each member in minutes and return the results as a map.
-
+ * <p>
  * To assist you in testing these new functions, we have provided the testGetAverageWorkoutDurations function.
  */
 
@@ -343,23 +343,14 @@ the code and shows how to use it.
 
 
     public static void testMember() {
-
         System.out.println("Running testMember");
-
         Member testMember = new Member(1, "John Doe", MembershipStatus.BRONZE);
-
         assert testMember.memberId == 1 :
-
                 "Member ID should be 1, was " + testMember.memberId;
-
         assert testMember.name.equals("John Doe") :
-
-                "Member name should be \"John Doe\", was \"" + testMember.name + "\"";
-
+                "Member name should be John Doe, was " + testMember.name + "";
         assert testMember.membershipStatus == MembershipStatus.BRONZE :
-
                 "Membership status should be BRONZE, was " + testMember.membershipStatus;
-
     }
 
 
